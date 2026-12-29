@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite the repository and the commit you used."
+authors:
+  - name: "ZLsq"
+title: "Sum-free subsets of Euclidean balls"
+repository-code: "https://github.com/Z-L-sq/sum-free-euclidean-balls"
+type: software

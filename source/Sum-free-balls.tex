@@ -1,0 +1,367 @@
+\documentclass[11pt,a4paper]{article}
+\input{style.tex}
+\def\rubric{RESEARCH NOTE \quad / \quad GEOMETRIC MEASURE}
+\def\footlabel{Draft for mathematical review \quad · \quad 24 December 2026}
+\def\totalp{10}
+\hypersetup{pdftitle={Sum-free subsets of Euclidean balls in every dimension}}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\bad}{\mathcal E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+\eyebrow{01 \quad / \quad THE QUESTION}
+\titleline{Sum-free subsets of Euclidean balls\\in every dimension}
+A set $S$ in a real vector space is \emph{sum-free} if no $x,y,z\in S$ satisfy $x+y=z$. Repetitions are allowed. Ghosal and Tsarev [1, Conjecture 1.2] ask whether every Borel sum-free subset of an origin-symmetric convex body has at most half its volume. Their Proposition 1.3 gives an upper bound of $1/2+\exp(-cd)$ for Euclidean balls in sufficiently large dimensions. We consider the ball case.
+
+\panel{\textbf{Result of this note.} For every $d\ge2$, a measurable sum-free subset of a solid Euclidean ball centered at the origin has relative volume at most
+\[
+ \frac{249}{500}<\frac12.
+\]
+This holds for every invertible linear image as well. Pages 2--8 handle $d\ge3$ and pages 9--10 handle the disk by a separate lattice argument. The general conjecture for symmetric convex bodies remains open.}
+
+\sectionline{Two elementary reductions}
+\smallhead{Symmetrize.}
+Use the argument of [1, Lemma 3.2]. Retain the larger piece of $S$ in one of the two open half-spaces bounded by a hyperplane through zero. Denote it by $S_+$. The union $S_+\cup(-S_+)$ is symmetric and at least as large. A forbidden sum in this union would yield a sum inside $S_+$ or three vectors from $S_+$ adding to zero. The latter is excluded by the strict half-space condition. This also works for normalized surface measure on a sphere. It is enough to treat Borel sets, by taking compact subsets from within.
+
+\smallhead{Lift.}
+The coordinate projection from $\Sph^{d+1}\subset\R^{d+2}$ onto the first $d$ coordinates sends uniform surface probability to uniform volume probability on the unit ball $B^d$. Indeed, write
+\[
+ (x,\sqrt{1-\norm{x}^2}\cos\theta,\sqrt{1-\norm{x}^2}\sin\theta).
+\]
+Off the null boundary the metric has blocks $I+xx^\top/(1-\norm{x}^2)$ and $1-\norm{x}^2$, with determinants multiplying to 1. The surface element is $\dd x\dd\theta$. The inverse image of a sum-free set is sum-free by linearity.
+
+For $d\ge3$ it suffices to prove the bound on $\Sph^4$. A random rotated copy of $\Sph^4$ on any higher dimensional unit sphere meets a given Borel set in its ambient density on average, by rotational invariance and Fubini. Invertible linear maps preserve addition and volume ratios.
+
+\smallhead{Dimension one.}
+For symmetric $S\subset[-1,1]$ let $A=S\cap(0,1]$. Then $A-A\subset[-1,1]\setminus S$. For compact $A$ the two translates $A-\min A$ and $A-\max A$ overlap only at zero, so $2|A|\le2-|S|$ by inner approximation. Hence $|S|\le1$, attained by $\{x:1/2<|x|\le1\}$.
+\links{[1] A. Ghosal and D. Tsarev, \href{https://arxiv.org/abs/2607.07991}{\emph{On the largest size of sum-free sets in symmetric regions}}, arXiv:2607.07991v1 (2026). The construction and estimates below are proposed arguments for review.}
+
+\pstart
+\eyebrow{02 \quad / \quad A FINITE CONFIGURATION}
+\titleline{Seven triples of unit vectors}
+Let $S=-S$ be sum-free on the unit sphere in $\R^n$ with $n\ge4$. Use normalized surface probability and let $p$ be the density of $S$. Identify opposite unit vectors, so that a line is selected when its unit representatives are in $S$. Rotate the following configuration by a single Haar-uniform element of $O(n)$, padding by zeros when needed.
+
+The points $A,B,C,D$ have coordinates $(\pm1/4,\pm\sqrt3/4,\sqrt3/2,0)$. Use the sign pairs $(+,+)$, $(-,+)$, $(+,-)$ and $(-,-)$, respectively. Define
+\[
+ \begin{aligned}
+ E&=(1/4,0,7\sqrt3/24,\sqrt{393}/24),&
+ F&=(-1/4,0,7\sqrt3/24,\sqrt{393}/24),\\
+ X&=A-D,& Y&=C-B,\\
+ Z&=A-E=B-F,& W&=C-E=D-F,\\
+ V&=X+Y=(1,0,0,0).
+ \end{aligned}
+\]
+All eleven vectors are unit vectors. For example, $Z=(0,\sqrt3/4,5\sqrt3/24,-\sqrt{393}/24)$ has squared norm $(108+75+393)/576=1$. Consider the triples
+\[
+ \begin{array}{ccc}
+ \multicolumn{3}{c}{\textcolor{copper}{(V,X,Y)}}\\[3pt]
+ (X,A,D)&(Z,A,E)&(Z,B,F)\\
+ (Y,C,B)&(W,C,E)&(W,D,F).
+ \end{array}
+ \tag{1}
+\]
+Each triple consists of three lines at successive angles of $60^\circ$ in a plane. One vector is the sum or difference of the other two. Hence at most two lines of any triple are selected.
+
+\sectionline{The parity inequality}
+Write $\rho$ for the probability that two lines at angle $60^\circ$ are both selected and $q$ for the probability that exactly one line of a triple is selected. The triples are congruent. For the number $N$ of selected lines in a triple, $\ind_{\{N=1\}}=N-2\binom N2$ since $N\le2$. Thus
+\[
+ q=3p-6\rho.
+\]
+In the last six triples of (1), $X$ and $Y$ occur once each, all other occurring lines twice. When exactly one of $X,Y$ is selected, at least one of these six triples has odd count. Consequently $2p-2\rho\le6q$ and $\rho\le 8p/17$.
+
+\panel{\textbf{The short proof for balls of dimension at least 15.} In $\R^{17}$ choose 17 unit vectors with Gram matrix $(I+J)/2$, where $J$ is all ones. Rotate these vectors and let $N'$ count the selected lines. Averaging $(N'-8)(N'-9)\ge0$ gives $272\rho-272p+72\ge0$. Together with $\rho\le8p/17$ this gives $p\le1/2$. Page 1 transfers this to solid balls.}
+
+
+\pstart
+\eyebrow{03 \quad / \quad A TWO-ANGLE ARGUMENT}
+\titleline{Replace the detour by a direct comparison}
+For the stronger bound work on $\Sph^4\subset\R^5$. Use the notation of page 2 and set $f=2\ind_S-1$ and $m=2p-1$. A triple is \emph{single} if exactly one of its three lines is selected. Write $\bad(T)$ for this event. First take a unit vector $v$ uniformly. For a unit vector $a$ in $v^\perp$, put
+\[
+ u_a^\pm=\tfrac{\sqrt{15}}4a\ \pm\tfrac14v,\qquad
+ h_v(a)=\ind_S(u_a^+)+\ind_S(u_a^-)\pmod 2,\quad h_v(a)\in\{0,1\}.
+\]
+The function $h_v$ is even since $S=-S$. Let $D_v(s)$ be the probability that $h_v(a)\ne h_v(b)$ for a uniform pair in the unit sphere of $v^\perp$ with $a\cdot b=s$. Set $D(s)=\E_v[\ind_S(v)D_v(s)]$.
+
+\sectionline{First angle}
+Choose $a\cdot b=3/5$. The vectors $X=u_a^+-u_b^-$ and $Y=u_b^+-u_a^-$ are unit, since their squared lengths are $1/4+(30/16)(1-3/5)=1$. We have $X+Y=v$. Consider
+\[
+ T_0=(v,X,Y),\qquad T_1=(X,u_a^+,u_b^-),\qquad
+ T'_1=(Y,u_b^+,u_a^-).
+\]
+When $v$ is selected and $T_0$ is not single, exactly one of $X,Y$ is selected. If neither of the other triples is single, their selection counts are both even. Reducing their sum modulo 2 shows $h_v(a)\ne h_v(b)$. By symmetry $v$ is the unique selected line in $T_0$ with probability $q/3$. Thus, with $p_i=\Pr(v\in S,\bad(T_i))$,
+\[
+ p\le q/3+2p_1+D(3/5). \tag{2}
+\]
+Here $T_1,T'_1$ have identical roles by exchangeability of $a,b$.
+
+\sectionline{Second angle}
+Choose $a\cdot c=7/15$. Now $Z=u_a^+-u_c^+=u_a^--u_c^-$ is unit because $(30/16)(1-7/15)=1$. Use the two triples
+\[
+ T_2=(Z,u_a^+,u_c^+),\qquad T'_2=(Z,u_a^-,u_c^-).
+\]
+If $h_v(a)\ne h_v(c)$, these two counts have odd sum, so one is single. The two roles have equal probabilities, by changing $v$ to $-v$. Hence $D(7/15)\le2p_2$.
+
+\panel{The next page proves $D_v(3/5)\le R D_v(7/15)$ with $R=23/20$. It follows that
+\[
+ \boxed{\quad p\le q/3+2p_1+2R p_2 .\quad} \tag{3}
+\]
+Using an intermediate point and a union bound instead would give the larger factor $2$.}
+
+\pstart
+\eyebrow{04 \quad / \quad THE SPECTRAL COMPARISON}
+\titleline{Comparing two angles on the 3-sphere}
+For the unit sphere in $\R^n$, let $P_j^{[n]}$ denote the Gegenbauer polynomial of parameter $(n-2)/2$, normalized to equal 1 at 1. It has $P_0^{[n]}=1$ and $P_1^{[n]}(t)=t$. Dropping the superscript, the recurrence is
+\[
+ (j+n-3)P_j(t)=(2j+n-4)tP_{j-1}(t)-(j-1)P_{j-2}(t).
+\]
+For a real even square-integrable function $g$, a uniform random orthogonal transformation $U$, and unit vectors $a,b$ with $a\cdot b=t$, write
+\[
+ \E[g(Ua)g(Ub)]=(\E g)^2+
+ \sum_{j\ge2,\ j\ \mathrm{even}}w_j(g)P_j^{[n]}(t),\quad
+ w_j(g)=\norm{\operatorname{proj}_j g}_2^2 .\tag{4}
+\]
+Here $\operatorname{proj}_j$ denotes orthogonal projection onto the degree $j$ spherical harmonics. For completeness, the addition formula gives the zonal kernel $P_j^{[n]}(a\cdot b)$ after normalization. A rotational average of distinct harmonic degrees is zero by orthogonality. The equal-degree average is zonal and has value $w_j(g)$ on the diagonal. This yields (4) for finite sums, and the $L^2$ approximation error in correlations is uniform in $t$ by Cauchy--Schwarz. Evenness removes all odd degrees. In particular $\abs{P_j^{[n]}(t)}\le1$ and $\sum_jw_j(g)=\operatorname{Var}g$.
+
+\sectionline{Apply (4) inside the four-dimensional space $v^\perp$}
+Take $g=h_v$, which is binary. Then
+\[
+ D_v(t)=\E(g(Ua)-g(Ub))^2
+ =2\sum_j w_j(g)\big(1-P_j^{[4]}(t)\big).
+\]
+The desired comparison follows coefficient by coefficient from
+\[
+ 1-P_j^{[4]}(3/5)\le \tfrac{23}{20}\big(1-P_j^{[4]}(7/15)\big).
+\]
+For $j=2,4,\ldots,16$ this is direct rational substitution in the recurrence. The largest ratio in this list is $1.14676749\ldots$ at $j=12$.
+
+In dimension 4, $P_j^{[4]}(\cos\theta)=\sin((j+1)\theta)/((j+1)\sin\theta)$. For our two arguments $\sin\theta\ge4/5$. Thus both absolute values are at most $c=5/(4(j+1))$. For $j\ge18$, we have $1+c<(23/20)(1-c)$, as required.
+
+\links{Background for (4) appears in [1, §2.5] and in E. DeCorte and O. Pikhurko, \href{https://opikhurko.warwick.ac.uk/E/DecortePikhurko16imrn.pdf}{\emph{Spherical Sets Avoiding a Prescribed Set of Angles}}. For the trigonometric formula see \href{https://dlmf.nist.gov/18.5.E2}{NIST DLMF 18.5.2}. All uses of Haar sampling concern regular compact group actions and Borel functions.}
+
+\pstart
+\eyebrow{05 \quad / \quad CONDITIONING ON A TRIPLE}
+\titleline{Where can the distinguished line lie?}
+In the construction of page 3, hold the unordered triple $T=T_i$ fixed, including its plane $P$. Let $\nu_i$ be the conditional law of $v$ given $T$ in role $i$. The following table specifies this law. The inner products use the order of vectors in the definitions of $T_1,T_2$.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Role&Absolute inner products with $v$&Projection of $v$ onto $P$\\
+\midrule
+$T_1$&$1/2,\,1/4,\,1/4$&length $1/2$, along a line in $T$\\
+$T_2$&$0,\,1/4,\,1/4$&length $1/(2\sqrt3)$, perpendicular to a line in $T$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In either role, choose the projection uniformly among six signed directions. Independently, the remaining component is uniform on the sphere of the required radius in $P^\perp$. To see this, regard all the vectors of a role as a fixed template rotated by a Haar-uniform element of $O(5)$. Averaging on the right by the stabilizer of the three unordered lines preserves Haar probability and keeps $T$ fixed. This stabilizer contains the dihedral symmetries in the plane and every orthogonal map of $P^\perp$. Both roles give the same marginal distribution for $T$.
+
+Set $L_i(T)=\int f\dd\nu_i$ and $J(T)=\frac13\sum_{\ell\in T}f(\ell)$, where $f(\ell)$ uses either unit representative. Thus $\E L_i=\E J=m$ and $2p_i=\E[\ind_{\bad}(1+L_i)]$. On $\bad(T)$ one has $J=-1/3$. Put $u=1/8$ and $B=L_1+R L_2-uJ$. Substitution in (3) gives
+\[
+ \begin{aligned}
+ p&\le (4/3+R-u/3)q+\E[\ind_{\bad}B]\\
+ &\le (4/3+R-u/3)q+\sqrt{q\operatorname{Var}B}
+ \qquad (p\le1/2).
+ \end{aligned}
+\]
+Indeed, $\E B=(1+R-u)m\le0$ under this assumption. Since $\sqrt{qz}\le q/8+2z$ we obtain
+\[
+ \boxed{\quad p\le \frac{77}{30}q+2\operatorname{Var}B .\quad}\tag{5}
+\]
+\panel{It suffices to rule out $p=249/500$. A symmetric Borel subset of larger density on $\Sph^4$ can be trimmed to this value by intersecting it with $\{z:|z_1|\le t\}$, using continuity in $t$. Trimming preserves the sum-free property.}
+\sectionline{Notation for the final expansion}
+From now on $P_j=P_j^{[5]}$, $w_j=w_j(f)$ and $C(t)$ denotes the left side of (4) for $f$ in dimension 5. We have $\sum_j w_j=1-m^2$. Since $C(1/2)=4\rho-4p+1$ and $q=3p-6\rho$,
+\[
+ q=-\tfrac32(m+C(1/2)).
+\]
+
+\pstart
+\eyebrow{06 \quad / \quad SECOND MOMENTS}
+\titleline{Computing the variance}
+Use (4) on two conditionally independent samples of the relevant laws, after averaging over $T$. Their joint law is rotation invariant, so a degree $j$ contributes the expected $P_j$ of their inner product, multiplied by $w_j$. Write $M_j(A,B^2)=\E P_j(A+BZ)$ for $B>0$ and $Z$ uniform on $[-1,1]$.
+
+\sectionline{Two samples in the complement of the plane}
+For a fixed $T$ the orthogonal complement $P^\perp$ has dimension 3. The inner product of two independent uniform unit directions in it is distributed as $Z$. The two possible planar projection lengths of page 5 are $1/2$ and $1/(2\sqrt3)$, giving residual squared lengths $3/4$ and $11/12$.
+
+For two samples from the same role, the absolute cosine of the planar angle is $1$ or $1/2$, with probabilities $1/3,2/3$. For different roles it is $0$ or $\sqrt3/2$ with those same probabilities. Evenness and symmetry remove any sign of the planar product. It follows that
+\[
+\begin{aligned}
+ 3V_j={}&M_j(1/4,9/16)+2M_j(1/8,9/16)\\
+ &+R^2\big(M_j(1/12,121/144)+2M_j(1/24,121/144)\big)\\
+ &+2R\big(M_j(0,11/16)+2M_j(1/8,11/16)\big)
+\end{aligned}\tag{6}
+\]
+gives $\operatorname{Var}(L_1+R L_2)=\sum_j w_j V_j$.
+
+\sectionline{Samples on the three lines}
+Two independent uniform samples from the lines coincide with probability $1/3$ and otherwise have absolute inner product $1/2$. A sample from $\nu_i$ paired with a random line of $T$ has one of the three absolute inner products on page 5, each column entry having weight $1/3$. Thus
+\[
+ J_j=\tfrac13(1+2P_j(1/2)),\qquad
+ L_j^*=\tfrac13\big(P_j(1/2)+2P_j(1/4)+R(P_j(0)+2P_j(1/4))\big)
+\]
+give the respective coefficients of $\operatorname{Var}J$ and $\operatorname{Cov}(L_1+RL_2,J)$. In particular,
+\[
+ \operatorname{Var}B=\sum_j w_j Z_j,\qquad
+ Z_j= V_j+u^2 J_j-2u L_j^*. \tag{7}
+\]
+\panel[sand]{\textbf{An independent sign constraint.} Take three successive points at angular separations $\theta,\theta$ on a great circle. Different signs at the ends require a sign change on at least one of the two edges. Rotational averaging gives $2C(t)-C(2t^2-1)-1\le0$, where $t=\cos\theta$. Equivalently,
+\[
+ G_j(t)=2P_j(t)-P_j(2t^2-1)-1,\qquad \sum_j w_j G_j(t)\le0.
+\]}
+
+\pstart
+\eyebrow{07 \quad / \quad A RATIONAL CERTIFICATE}
+\titleline{Bounding every harmonic degree}
+The two angular tests below were selected by numerical exploration. The bounds used in the proof are exact. Set $(t_1,t_2)=(19/20,99/100)$ and $(c_1,c_2)=(59/200,9/100)$.
+
+\panel{\textbf{Coefficient inequality.} For every positive even $j$,
+\[
+ D_j=-\tfrac{77}{20}P_j(1/2)+2Z_j
+ -c_1 G_j(t_1)-c_2 G_j(t_2)<\tfrac{481}{1000}.\tag{8}
+\]}
+
+\sectionline{How to check the finite part with rational numbers}
+Let $\Lambda_n=P_n^{[3]}$ be the Legendre polynomial. The derivative identity
+$\Lambda'_{j+1}=(j+1)(j+2)P_j/2$ follows from the Gegenbauer derivative formula or by differentiating the generating function. Integration gives
+\[
+ M_j(A,B^2)=\frac{\Lambda_{j+1}(A+B)-\Lambda_{j+1}(A-B)}
+ {B(j+1)(j+2)}. \tag{9}
+\]
+For each of the six arguments in (6), put $d=B^2$. Start with $(a,b)=(1,0)$ and $(c,e)=(A,1)$, representing $\Lambda_0$ and $\Lambda_1$ at $A+B$. At step $n=1,\ldots,j$ replace the two pairs simultaneously by
+\[
+ (c,e),\qquad
+ \left(\frac{(2n+1)(Ac+de)-na}{n+1},
+       \frac{(2n+1)(Ae+c)-nb}{n+1}\right).
+\]
+This is the Legendre recurrence with the formal rule $B^2=d$. The final pair $(c,e)$ gives $\Lambda_{j+1}(A\pm B)=c\pm eB$, so (9) equals $2e/((j+1)(j+2))$. All numbers in the updates are rational.
+
+Compute the other polynomial values from the recurrence on page 4, then use (6)--(8). Among $j=2,4,\ldots,510$, the largest value occurs at $j=4$ and equals
+\[
+ D_4=\frac{12964422732846639781}{27000000000000000000}
+       =0.4801638049\ldots <0.481 .
+\]
+The file \texttt{check\_sphere.py} implements these 255 comparisons with integer fractions. It checks the first eight ratios on page 4, the two parity implications on page 3, and all the vector identities and admissible bit assignments on page 2.
+\links{The derivative identity in the normalization used here follows from \href{https://dlmf.nist.gov/18.9.E19}{NIST DLMF 18.9.19}. The script is a certificate of the finite arithmetic. The proof of the remaining degrees follows on page 8.}
+
+\pstart
+\eyebrow{08 \quad / \quad UNIFORM TAIL AND CONCLUSION}
+\titleline{Completing the estimate}
+For $-1<t<1$, the normalized polynomial in dimension 5 satisfies
+\[
+ |P_j(t)|\le\frac{2}{(j+2)\sqrt{1-t^2}} .
+\]
+Indeed, the addition formula realizes $\Lambda_n(x\cdot y)$ as the inner product of unit feature vectors $F_n(x)$ and $F_n(y)$ made of the normalized degree $n$ harmonics. Along a great circle $y(\theta)$, differentiate $\Lambda_n(\cos(\theta-\phi))$ once in each variable and take $\phi=\theta$. The squared speed of $F_n(y(\theta))$ is $\Lambda_n'(1)=n(n+1)/2\le n^2$. Thus $|\frac{\dd}{\dd\theta}\Lambda_n(\cos\theta)|\le n$ for $n\ge1$. Use $n=j+1$ and the derivative identity of page 7.
+
+All six terms of (6) have $B\ge3/4$ and $A+B\le1$. By (9) and $|\Lambda_{j+1}|\le1$,
+\[
+ |V_j|\le\frac{8(1+R)^2}{3(j+1)(j+2)}.
+\]
+We also have $|J_j|\le1$, $|L_j^*|\le(1+R)5/(2(j+2))$, since the multiplier $2/\sqrt{1-t^2}$ is at most $5/2$ at $0,1/4,1/2$. It is at most $15$ at $t_1,t_2,2t_1^2-1,2t_2^2-1$. It follows that
+\[
+ D_j\le c_1+c_2+2u^2+
+ \frac{(77/20)(5/2)+4u(1+R)(5/2)+45(c_1+c_2)}{j+2}
+ +\frac{16(1+R)^2}{3(j+1)(j+2)}.
+\]
+For $j\ge512$, this is at most $0.474005<0.481$, proving (8).
+
+\sectionline{Contradiction at the stated density}
+Suppose $p=249/500$. Then $m=-1/250$. Using (5), the expression for $q$, (7), (8), and the nonpositive sums $\sum_j w_j G_j(t_i)$ gives
+\[
+\begin{aligned}
+ p&\le -\tfrac{77}{20}(m+m^2)+
+   \sum_j w_j\big(-\tfrac{77}{20}P_j(1/2)+2Z_j\big)\\
+ &\le -\tfrac{77}{20}(m+m^2)+\sum_jw_jD_j\\
+ &\le -\tfrac{77}{20}m+\tfrac{481}{1000}=0.4964<0.498 .
+\end{aligned}
+\]
+This contradiction proves the bound on $\Sph^4$. Page 1 transfers the result to solid balls of dimension $d\ge3$ and their invertible linear images. \hfill$\square$
+\links{\textbf{Scope.} This is a proposed proof for independent review. The provided code checks its arithmetic and finite configurations. The geometric and analytic reductions are paper proofs.}
+\pstart
+\eyebrow{09 \quad / \quad A SEPARATE PROOF FOR THE DISK}
+\titleline{Twenty-seven pairs on a triangular lattice}
+Assume $S=-S$ is Borel and sum-free in the unit disk, after the reduction on page 1. Encode the vector $a(1,0)+b(1/2,\sqrt3/2)$ by $(a,b)\in\mathbb Z^2$. Use all nonzero vectors of squared length $j=a^2+ab+b^2\le13$, identifying opposite vectors. Thus there are 27 pairs in seven shells.
+\begin{center}
+\begin{minipage}{.44\linewidth}
+\centering
+\begin{tikzpicture}[scale=.8]
+\foreach \j in {1,3,4,7,9,12,13}\draw[line,thin] (0,0) circle({sqrt(\j)});
+\foreach \aa in {-4,...,4}\foreach \bb in {-4,...,4}{
+\pgfmathtruncatemacro{\jj}{\aa*\aa+\aa*\bb+\bb*\bb}
+\ifnum\jj>0\ifnum\jj<14
+\fill[ink] ({\aa+\bb/2},{.8660254*\bb})circle(.057);
+\fi\fi}
+\draw[sea,thick] (0,0)--(2,0)--(2.5,.8660254)--(0,0);
+\foreach \x/\y in {2/0,.5/.8660254,2.5/.8660254}
+\fill[copper](\x,\y)circle(.10);
+\draw[sea](-.095,0)--(.095,0) (0,-.095)--(0,.095);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.51\linewidth}
+\textbf{A finite test.}\quad A subset of the pairs is allowed if the union of its signed vectors is sum-free. In lattice coordinates, the highlighted three obey
+\[
+ (2,0)+(0,1)=(2,1),
+\]
+so they cannot all be chosen. We must also exclude choosing $(a,b)$ and $(2a,2b)$ together.\\[5pt]
+Let $n_j$ be the number of available pairs and $m_j$ the number chosen in shell $j$. We have $(n_j)=(3,3,3,6,3,3,6)$ in the order below.
+\end{minipage}
+\end{center}
+\sectionline{Eight integer bounds}
+For every allowed selection and each row of the following table,
+$\sum_j w_jm_j\le B$. The first two columns will determine scale ranges on the next page.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rr|rrrrrrr|r@{}}
+\toprule
+$s$&$t$&$w_1$&$w_3$&$w_4$&$w_7$&$w_9$&$w_{12}$&$w_{13}$&$B$\\\midrule
+0&1 &7&8&6&1&1&6&0&38\\
+2&3 &7&1&3&2&2&5&2&37\\
+3&4 &10&32&8&16&10&42&24&264\\
+4&5 &12&30&24&23&22&41&38&372\\
+5&7 &11&16&19&8&8&0&0&102\\
+7&8 &11&7&14&6&0&0&0&60\\
+8&9 &10&6&14&6&0&0&0&58\\
+15&16 &4&1&2&0&0&0&0&10\\\bottomrule
+\end{tabular*}
+\end{center}
+The finite verification uses only integer arithmetic. List one representative per opposite pair, ordered by $(j,a,b)$, with $a>0$ or $a=0,b>0$. For each pair of representatives $v,w$, allowing equality, look up the representatives of $v+w$ and $v-w$ if present. Record the corresponding forbidden subsets, removing duplicates. There are 138. Starting with the empty set, add only representatives with larger index and reject a branch as soon as a forbidden subset is present. This visits all 346,531 allowed selections exactly once. The eight maxima are the last column above.
+\links{The explicit enumeration is in \texttt{check\_disk.py}. A numerical search suggested the weights. The correctness of the table depends only on this finite verification.}
+
+\pstart
+\eyebrow{10 \quad / \quad ROTATE, SCALE AND INTEGRATE}
+\titleline{From 27 pairs to the entire disk}
+Let $P(u)$ be the fraction of directions $\theta$ for which $\sqrt u(\cos\theta,\sin\theta)\in S$. It is the \emph{squared} radius $u$ that is uniform for area measure. Thus the relative area is
+\[
+ \int_0^1 P(u)\dd u=\frac{1}{65}\sum_{k=1}^{65} p_k,\qquad
+ p_k=65\int_{(k-1)/65}^{k/65}P(u)\dd u .
+\]
+The three lines at angles $\theta,\theta+\pi/3,\theta+2\pi/3$ give a forbidden triple at any positive radius. Hence $0\le p_k\le2/3$.
+
+\sectionline{Apply one row of the table}
+Rotate the entire lattice by one uniform angle and scale it by $\sqrt{\lambda/65}$ for $\lambda\in[s,t]$. Select a pair if its images belong to $S$. For every positive scale this is an allowed selection by linearity. Pairs outside the disk are left unselected. Degeneracy at $\lambda=0$ is immaterial for integration. In shell $j$ the expected number chosen is $n_j P(j\lambda/65)$, taking $P$ to be zero outside the disk. If $w_j>0$, then $jt\le65$.
+
+Average the finite inequality over the rotation and integrate in $\lambda$ without dividing by $t-s$. The change of variables $u=j\lambda/65$ gives
+\[
+ \sum_{j:w_j>0}\frac{n_jw_j}{j}\sum_{k=js+1}^{jt}p_k\le(t-s)B .
+\]
+For example, the last row gives
+\[
+ 12p_{16}+\sum_{k=46}^{48}p_k+\tfrac32\sum_{k=61}^{64}p_k\le10 .
+\]
+\sectionline{Add the eight inequalities}
+Let $C_k=\sum_{\text{rows}}\sum_{j:\,js<k\le jt}n_jw_j/j$. Two arithmetic sums, reproduced in the checker, are
+\[
+ \sum_{k=1}^{65}C_kp_k\le\sum_{\text{rows}}(t-s)B=1043,\qquad
+ \sum_{k=1}^{65}(36-C_k)_+=\frac{99499}{546}.
+\]
+With the elementary bound $p_k\le2/3$ to cover each shortfall we obtain
+\[
+ 36\sum_{k=1}^{65}p_k\le1043+\frac23\cdot\frac{99499}{546}.
+\]
+\panel{Consequently the relative area of the planar sum-free set satisfies
+\[
+ \boxed{\quad \frac{|S|}{\pi}\le\frac{238429}{479115}=0.4976446\ldots<\frac{249}{500}.\quad}
+\]
+Together with page 8 this proves the claimed uniform bound in all dimensions $d\ge2$. \hfill$\square$}
+\links{No assumption of constancy on annuli was made. The 65 numbers $p_k$ are exact means of arbitrary measurable radial profiles.}
+\end{document}

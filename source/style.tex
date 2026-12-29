@@ -1,0 +1,62 @@
+% !TeX program = xelatex
+\usepackage[a4paper,left=21mm,right=21mm,top=24mm,bottom=21mm,headheight=23pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,fix-cm}
+\usepackage{fontspec}
+\setmainfont{Palatino Linotype}
+\setsansfont{Segoe UI}
+\setmonofont[Scale=.9]{Consolas}
+\ifdefined\useChinese
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont={Microsoft YaHei Bold},ItalicFont={KaiTi}]{SimSun}
+\setCJKsansfont[BoldFont={Microsoft YaHei Bold}]{Microsoft YaHei}
+\setCJKmonofont{Microsoft YaHei}
+\fi
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage{graphicx,xcolor,booktabs,array,tabularx,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172938}
+\definecolor{mute}{HTML}{4C6272}
+\definecolor{sea}{HTML}{00695F}
+\definecolor{mint}{HTML}{EAF6F2}
+\definecolor{copper}{HTML}{AC4626}
+\definecolor{sand}{HTML}{FFF3E8}
+\definecolor{line}{HTML}{CFD9D9}
+\definecolor{azure}{HTML}{325893}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdfauthor={ZLsq},pdfdisplaydoctitle=true}
+\color{ink}
+\parindent=0pt
+\setlength{\parskip}{5pt plus 1pt}
+\raggedbottom
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height \headrulewidth\hfill}}
+\lhead{\sffamily\fontsize{9.2}{12}\selectfont\bfseries\color{sea}ZLsq\hspace{5mm}\textcolor{mute}{MEASURE THEORY}}
+\rhead{\sffamily\fontsize{9.2}{12}\selectfont\color{mute}\rubric}
+\lfoot{\sffamily\footnotesize\color{mute}\footlabel}
+\rfoot{\sffamily\footnotesize\color{sea}\bfseries\thepage\quad{\color{line}/}\quad\totalp}
+\newcommand{\eyebrow}[1]{{\sffamily\fontsize{10.5}{13}\selectfont\bfseries\color{copper}#1\par}\vspace{2pt}}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{22}{29}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\sectionline}[1]{\par\vspace{4pt}{\sffamily\bfseries\fontsize{13.5}{18}\selectfont\color{sea}#1\par}\nopagebreak}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\marked}[1]{{\bfseries\color{copper}#1}}
+\newcommand{\note}[1]{\par{\small\color{mute}#1\par}}
+\newcommand{\panel}[2][mint]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}#2\end{minipage}}\par\endgroup}
+\newcommand{\links}[1]{\par\vfill\hrule height .4pt\vspace{4pt}{\fontsize{9.3}{13.3}\selectfont\color{mute}#1\par}}
+\newcommand{\gtpaper}{\href{https://arxiv.org/abs/2607.07991}{Ghosal \& Tsarev (2026)}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\len}[1]{\left|#1\right|}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\txt}[1]{\text{\sffamily #1}}
+\newcommand{\stext}[1]{\textcolor{sea}{\textsf{#1}}}
+\newcommand{\smallhead}[1]{\par\vspace{3pt}{\bfseries #1}\enspace}
+\newcommand{\pstart}{\newpage}
+\ifdefined\useChinese\linespread{1.26}\else\linespread{1.07}\fi
